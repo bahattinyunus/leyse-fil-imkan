@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+from pathlib import Path
 from typing import List
 
 import numpy as np
@@ -163,6 +164,7 @@ def plot_sample_traces(cfg: SimulationConfig, seed: int, save_path: str | None) 
 
     if save_path:
         matplotlib.use("Agg")
+        Path(save_path).parent.mkdir(parents=True, exist_ok=True)
     import matplotlib.pyplot as plt
 
     rng = np.random.default_rng(seed + 7)
@@ -183,7 +185,8 @@ def plot_sample_traces(cfg: SimulationConfig, seed: int, save_path: str | None) 
 
     plt.tight_layout()
     if save_path:
-        plt.savefig(save_path, dpi=160)
+        plt.savefig(save_path, dpi=160, bbox_inches="tight")
+        plt.close(fig)
         print(f"Grafik kaydedildi: {save_path}")
     else:
         plt.show()

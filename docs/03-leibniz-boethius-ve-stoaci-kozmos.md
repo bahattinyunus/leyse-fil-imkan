@@ -1,5 +1,7 @@
 # 03. Leibniz, Boethius, Spinoza ve Stoacı Kozmos
 
+![Mümkün Dünyalar Kozmosu](../assets/images/philosophy-leibniz-cosmos.jpg)
+
 İmam Gazâlî'nin 11. yüzyılda formüle ettiği *"Leyse fi'l-imkân ebda' mimmâ kân"* ilkesi, insanlık düşüncesinin farklı coğrafya ve çağlarında benzer sorulara verilen yanıtlarla çarpıcı bir diyalog içindedir. Bu bölüm; **G. W. Leibniz**, **Voltaire eleştirisi**, **Boethius**, **Marcus Aurelius** ve **Baruch Spinoza** üzerinden karşılaştırmalı bir felsefe okuması sunar.
 
 ---

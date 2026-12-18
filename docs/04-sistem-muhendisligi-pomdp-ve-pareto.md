@@ -1,5 +1,7 @@
 # 04. Sistem Mühendisliği, POMDP ve Pareto Optimalitesi
 
+![Optimizasyon Yüzeyi ve Kısmi Gözlemlenebilirlik](../assets/images/systems-pomdp-pareto.jpg)
+
 > **Metodolojik Not:** Bu bölümdeki matematiksel ve mühendislik modelleri, teolojik hakikatleri indirgemek veya mekanikleştirmek için değil; **cüz'î akıl – küllî ilim**, **lokal kayıp – küresel kazanç** ve **çoklu hikmet kısıtları** arasındaki yapısal ilişkileri modern analitik dille görünür kılmak için birer **kavramsal analoji** olarak kullanılmaktadır.
 
 ---
@@ -26,6 +28,8 @@ $$b_t(s') \propto O(o_t \mid s', a_{t-1}) \sum_{s \in S} T(s' \mid s, a_{t-1}) \
 Bu modelde **hüsnüzan**, gürültülü ve kısa vadede olumsuz görünen gözlemler ($o_t < 0$) karşısında bile sistemin temel mimarisine dair **önsel (prior) güveni** koruyarak panik kararlarından kaçınmaktır. Aksi hâlde ajan, düşük bir sinyal-gürültü oranına (SNR) aşırı tepki verir ve optimal politikadan ($\pi^*$) sapar.
 
 > Bu mekanizmanın sayısal simülasyonu için bkz: [`src/pomdp_partial_observability.py`](../src/pomdp_partial_observability.py)
+
+![POMDP ve Bayesyen İnanç Güncellemesi](../assets/charts/pomdp_belief.png)
 
 ---
 
@@ -56,6 +60,10 @@ $$\nexists \, x \in \mathcal{X} \quad \text{öyle ki} \quad \forall i, \; f_i(x)
 
 Gazâlî'nin *"Leyse fi'l-imkân ebda' mimmâ kân"* ilkesi, sistem mühendisliği dilinde mevcut evrenin bu çok amaçlı kısıtlar altında **Pareto sınırında** (ve ilâhî hikmetin ağırlık vektörüne göre küresel optimumda) yer almasıdır.
 
+> Bu mekanizmanın sayısal simülasyonu için bkz: [`src/pareto_multi_objective.py`](../src/pareto_multi_objective.py)
+
+![Çok Amaçlı Pareto Optimalitesi](../assets/charts/pareto_frontier.png)
+
 ---
 
 ## 3. Lokal Minimum Tuzağı ve Benzetimli Tavlama (*Simulated Annealing*)
@@ -75,6 +83,8 @@ $$P(\text{kabul}) = \exp\!\left(-\frac{\Delta E}{T}\right), \qquad \Delta E = J(
 
 > Bu mekanizmanın sayısal simülasyonu için bkz: [`src/local_vs_global_optimum.py`](../src/local_vs_global_optimum.py)
 
+![Lokal Minimum vs. Küresel Optimum](../assets/charts/local_vs_global.png)
+
 ---
 
 ## 4. Yönlü Çevrimsiz Graflar (DAG) ve Zaman Ufku
@@ -88,6 +98,10 @@ t₀ (Plan) ──► t₁ (Gecikme / Engel) ──► t₂ (Yön Değişikliği
 ```
 
 İnsan $t_1$ anında yalnızca kendi düğümünün anlık ağırlığına ($w_1 < 0$) bakarak üzülür; oysa o düğüm, $t_{10}$ anındaki çok daha büyük bir kaybı önleyen veya yeni bir fırsat dalını açan **kritik bir yönlendiricidir** (*Bakara Suresi, 2/216*).
+
+> Bu mekanizmanın sayısal simülasyonu için bkz: [`src/causal_dag_intervention.py`](../src/causal_dag_intervention.py)
+
+![Nedensellik Ağı ve Karşı-Olgusal Müdahale](../assets/charts/causal_dag.png)
 
 ---
 
