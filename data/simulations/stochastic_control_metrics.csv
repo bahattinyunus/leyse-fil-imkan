@@ -1,0 +1,21 @@
+sigma_w,sigma_v,policy_key,policy_name,lqr_gain,kalman_gain,mean_total_cost,std_total_cost,mean_state_cost,mean_control_cost,mean_abs_state_end
+0.9,0.4,passive,1. Pasif Kadercilik (u=0),0.79379,0.85655,5150.279,5876.413,5150.279,0.0,11.294
+0.9,0.4,overcontrol,2. Aşırı Kontrol (Panik),0.79379,0.85655,211.042,41.513,93.921,117.12,0.848
+0.9,0.4,tevekkul_lqr,3. Tevessül+Tevekkül (Kalman-LQR),0.79379,0.85655,133.509,30.873,100.747,32.762,0.829
+0.9,0.4,oracle,4. Küllî Gözlemci (Oracle),0.79379,0.85655,120.844,25.515,87.691,33.153,0.789
+0.9,0.9,passive,1. Pasif Kadercilik (u=0),0.79379,0.6244,5150.279,5876.413,5150.279,0.0,11.294
+0.9,0.9,overcontrol,2. Aşırı Kontrol (Panik),0.79379,0.6244,412.301,91.101,162.304,249.997,1.13
+0.9,0.9,tevekkul_lqr,3. Tevessül+Tevekkül (Kalman-LQR),0.79379,0.6244,167.37,44.712,135.051,32.319,0.949
+0.9,0.9,oracle,4. Küllî Gözlemci (Oracle),0.79379,0.6244,120.844,25.515,87.691,33.153,0.789
+0.9,1.35,passive,1. Pasif Kadercilik (u=0),0.79379,0.49125,5150.279,5876.413,5150.279,0.0,11.294
+0.9,1.35,overcontrol,2. Aşırı Kontrol (Panik),0.79379,0.49125,712.913,158.158,265.734,447.178,1.47
+0.9,1.35,tevekkul_lqr,3. Tevessül+Tevekkül (Kalman-LQR),0.79379,0.49125,203.094,60.825,170.694,32.4,1.068
+0.9,1.35,oracle,4. Küllî Gözlemci (Oracle),0.79379,0.49125,120.844,25.515,87.691,33.153,0.789
+0.9,2.0,passive,1. Pasif Kadercilik (u=0),0.79379,0.37522,5150.279,5876.413,5150.279,0.0,11.294
+0.9,2.0,overcontrol,2. Aşırı Kontrol (Panik),0.79379,0.37522,1236.428,238.942,459.383,777.045,1.964
+0.9,2.0,tevekkul_lqr,3. Tevessül+Tevekkül (Kalman-LQR),0.79379,0.37522,258.092,88.622,225.102,32.99,1.248
+0.9,2.0,oracle,4. Küllî Gözlemci (Oracle),0.79379,0.37522,120.844,25.515,87.691,33.153,0.789
+0.9,2.8,passive,1. Pasif Kadercilik (u=0),0.79379,0.29272,5150.279,5876.413,5150.279,0.0,11.294
+0.9,2.8,overcontrol,2. Aşırı Kontrol (Panik),0.79379,0.29272,1845.385,295.999,718.718,1126.667,2.454
+0.9,2.8,tevekkul_lqr,3. Tevessül+Tevekkül (Kalman-LQR),0.79379,0.29272,328.777,129.067,294.645,34.132,1.463
+0.9,2.8,oracle,4. Küllî Gözlemci (Oracle),0.79379,0.29272,120.844,25.515,87.691,33.153,0.789

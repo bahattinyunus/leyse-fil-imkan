@@ -5,13 +5,14 @@
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-d4af37.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1e3a8a.svg)](requirements.txt)
-[![Simulations](https://img.shields.io/badge/Sim%C3%BClasyonlar-4%20Mod%C3%BCl-059669.svg)](#8-simülasyonların-çalıştırılması)
-[![Docs](https://img.shields.io/badge/Belgeler-7%20B%C3%B6l%C3%BCm-475569.svg)](#7-depo-yapısı-ve-modüller)
+[![Simulations](https://img.shields.io/badge/Sim%C3%BClasyonlar-6%20Mod%C3%BCl-059669.svg)](#9-simülasyonların-çalıştırılması)
+[![Datasets](https://img.shields.io/badge/Veri%20Setleri-8.890%2B%20Kay%C4%B1t-b45309.svg)](#7-veri-setleri-bibliyometri-ve-etkileşimli-gezgin)
+[![Docs](https://img.shields.io/badge/Belgeler-10%20B%C3%B6l%C3%BCm-475569.svg)](#8-depo-yapısı-ve-modüller)
 
 > *"Mümkün olan âlemler içinde, yaratılmış olan bu düzenden daha kusursuz, daha sağlam ve daha hikmetlisi yoktur."*  
 > — **İmam Gazâlî** (ö. 1111), *İhyâ-u Ulûmi'd-Dîn* — Kitâbü't-Tevhîd ve't-Tevekkül
 
-İmam Gazâlî'nin *"Mümkün Olan En Kusursuz Düzen"* ilkesinin **İslam kelamı**, **tasavvuf ve irfan geleneği**, **Batı felsefesi (Theodicy & Logos)** ve **modern sistem mühendisliği (POMDP, Pareto Optimalitesi, Benzetimli Tavlama)** eksenlerinde kapsamlı incelemesi ve simülasyonları.
+İmam Gazâlî'nin *"Mümkün Olan En Kusursuz Düzen"* ilkesinin **İslam kelamı**, **tasavvuf ve irfan geleneği**, **Batı felsefesi (Theodicy & Logos)**, **doğrulanmış çok kaynaklı veri korpusları (AlQuran, Wikipedia/Wikidata, Crossref, arXiv, Open Library)** ve **modern sistem mühendisliği (POMDP, Pareto Optimalitesi, Benzetimli Tavlama, Causal DAG, Kalman-LQR, Çok Ajanlı Ekosistem)** eksenlerinde kapsamlı incelemesi ve simülasyonları.
 
 ---
 
@@ -23,10 +24,11 @@
 4. [Karşılaştırmalı Kavram ve Düşünür Matrisi](#4-karşılaştırmalı-kavram-ve-düşünür-matrisi)
 5. [Sistem Mühendisliği ve Kontrol Teorisi Okuması](#5-sistem-mühendisliği-ve-kontrol-teorisi-okuması)
 6. [Operasyonel Karar Protokolü: Mühendislik ve Tefekkür Sentezi](#6-operasyonel-karar-protokolü-mühendislik-ve-tefekkür-sentezi)
-7. [Depo Yapısı ve Modüller](#7-depo-yapısı-ve-modüller)
-8. [Simülasyonların Çalıştırılması](#8-simülasyonların-çalıştırılması)
-9. [Genişletilmiş Kaynakça ve Okuma Haritası](#9-genişletilmiş-kaynakça-ve-okuma-haritası)
-10. [Lisans](#lisans)
+7. [Veri Setleri, Bibliyometri ve Etkileşimli Gezgin](#7-veri-setleri-bibliyometri-ve-etkileşimli-gezgin)
+8. [Depo Yapısı ve Modüller](#8-depo-yapısı-ve-modüller)
+9. [Simülasyonların Çalıştırılması](#9-simülasyonların-çalıştırılması)
+10. [Genişletilmiş Kaynakça ve Okuma Haritası](#10-genişletilmiş-kaynakça-ve-okuma-haritası)
+11. [Lisans](#lisans)
 
 ---
 
@@ -178,7 +180,36 @@ Bu felsefi ve sistemsel çerçevenin günlük karar alma süreçlerine entegrasy
 
 ---
 
-## 7. Depo Yapısı ve Modüller
+## 7. Veri Setleri, Bibliyometri ve Etkileşimli Gezgin
+
+**v2.0.0** sürümüyle birlikte depo, yalnızca teorik metinler ve küçük örnek betiklerden ibaret olmaktan çıkıp; **beş doğrulanmış açık API'den** çekilmiş, SHA-256 manifestli geniş bir araştırma veri tabanına ve sunucusuz etkileşimli web arayüzüne dönüştürülmüştür.
+
+| Veri Katmanı | Kaynak / Yöntem | Doğrulanmış Kayıt | Dosya |
+| :--- | :--- | :---: | :--- |
+| **Kur'an Tematik Korpusu** | AlQuran Cloud API (`quran-uthmani`, `tr.diyanet`, `en.sahih`) | **32 ayet** | [`data/processed/quran_verses.csv`](data/processed/quran_verses.csv) |
+| **Düşünür Profilleri** | Wikipedia REST (TR/EN) + Wikidata (**28/28 QID**) | **28 düşünür** | [`data/processed/thinkers_corpus.csv`](data/processed/thinkers_corpus.csv) |
+| **Akademik Literatür** | Crossref REST API (DOI, yıl, dergi, **2.432 toplam atıf**) | **338 eser** | [`data/processed/scholarly_works.csv`](data/processed/scholarly_works.csv) |
+| **Açık Erişim Ön Baskılar** | arXiv Atom API (5 teknik alan, 2026 dahil) | **139 makale** | [`data/processed/arxiv_papers.csv`](data/processed/arxiv_papers.csv) |
+| **Temel Klasik & Modern Kitaplar** | Open Library Search API (14 kurucu eser) | **64 kitap** | [`data/processed/classic_books.csv`](data/processed/classic_books.csv) |
+| **Tarihsel Tartışma Kronolojisi** | Küratörlü kelam & felsefe kronolojisi (MS 524–1984) | **22 dönüm noktası** | [`data/curated/kalam_debate_timeline.csv`](data/curated/kalam_debate_timeline.csv) |
+| **Kavramsal Bilgi Grafı** | 5 katmanlı ontolojik ve sistemsel ağ | **42 düğüm / 57 kenar** | [`data/curated/concept_knowledge_graph.json`](data/curated/concept_knowledge_graph.json) |
+| **Simülasyon Çıktıları** | 6 modülün parametre tarama ve Monte Carlo CSV'leri | **8.289 satır** | [`data/simulations/`](data/simulations/) |
+
+* **Veri Sözlüğü ve Yenileme Rehberi:** [`data/README.md`](data/README.md) · Bütünlük Manifesti: [`data/manifest.json`](data/manifest.json)
+* **Etkileşimli Web Araştırma Gezgini:** [`web/index.html`](web/index.html) dosyasını tarayıcınızda doğrudan açarak (sunucu gerektirmez) Kur'an ayetlerini, 28 düşünürü, 541 akademik eseri ve simülasyon bulgularını anında arayabilir ve filtreleyebilirsiniz.
+* **Canlı Veri Yenileme:** `python src/data_pipeline.py --all`
+
+| Bibliyometrik Yayın ve Atıf Eğilimleri | 800+ Yıllık Tartışma & Yaşam Çizelgesi |
+| :---: | :---: |
+| ![Bibliyometrik Eğilimler](assets/charts/bibliometric_trends.png) | ![Tarihsel Kronoloji](assets/charts/intellectual_timeline.png) |
+
+| POMDP Duyarlılık Isı Haritası (36.300 Bölüm) | Kavramsal Bilgi Grafı (42 Düğüm / 57 Kenar) |
+| :---: | :---: |
+| ![POMDP Isı Haritası](assets/charts/pomdp_sensitivity_heatmap.png) | ![Kavramsal Bilgi Grafı](assets/charts/knowledge_graph_map.png) |
+
+---
+
+## 8. Depo Yapısı ve Modüller
 
 ```text
 leyse-fil-imkan/
@@ -191,15 +222,15 @@ leyse-fil-imkan/
 │   └── workflows/
 │       └── ci.yml
 ├── assets/
-│   ├── images/
-│   │   ├── hero-banner.jpg
-│   │   ├── philosophy-leibniz-cosmos.jpg
-│   │   └── systems-pomdp-pareto.jpg
-│   └── charts/
-│       ├── local_vs_global.png
-│       ├── pomdp_belief.png
-│       ├── pareto_frontier.png
-│       └── causal_dag.png
+│   ├── images/                     # Editoryal kapak ve illüstrasyonlar (3 JPG)
+│   └── charts/                     # 6 simülasyon + 4 analitik grafik (10 PNG)
+├── data/
+│   ├── README.md                   # Veri sözlüğü ve şemalar
+│   ├── manifest.json               # SHA-256 bütünlük ve kayıt sayısı manifesti
+│   ├── curated/                    # Kelam kronolojisi ve kavram bilgi grafı
+│   ├── raw/                        # 5 açık API'den sadeleştirilmiş JSON arşivleri
+│   ├── processed/                  # Temizlenmiş CSV'ler ve analytics_summary.json
+│   └── simulations/                # 8.289 satırlık parametre tarama CSV'leri
 ├── docs/
 │   ├── 01-kelam-tarihi-ve-gazali-savunusu.md
 │   ├── 02-tasavvuf-ve-irfan-geleneginde-hikmet.md
@@ -207,42 +238,63 @@ leyse-fil-imkan/
 │   ├── 04-sistem-muhendisligi-pomdp-ve-pareto.md
 │   ├── 05-operasyonel-tevekkul-protokolu.md
 │   ├── 06-kavram-sozlugu.md
-│   └── 07-sik-sorulan-sorular.md
+│   ├── 07-sik-sorulan-sorular.md
+│   ├── 08-tarihsel-tartisma-kronolojisi-ve-risaleler.md
+│   ├── 09-veri-setleri-ve-bibliyometrik-analiz.md
+│   └── 10-stokastik-kontrol-ve-cok-ajanli-sistemler.md
 ├── src/
 │   ├── __init__.py
-│   ├── local_vs_global_optimum.py
-│   ├── pomdp_partial_observability.py
-│   ├── pareto_multi_objective.py
-│   ├── causal_dag_intervention.py
-│   └── run_all.py
-└── tests/
-    └── test_simulations.py
+│   ├── local_vs_global_optimum.py      # 1. Simulated Annealing vs. Gradyan İnişi
+│   ├── pomdp_partial_observability.py  # 2. POMDP & Bayesyen Hüsnüzan
+│   ├── pareto_multi_objective.py       # 3. 4B Çok Amaçlı Pareto Optimalitesi
+│   ├── causal_dag_intervention.py      # 4. Nedensellik Ağı (DAG) & Karşı-Olgusal Etki
+│   ├── stochastic_control_tevekkul.py  # 5. Kalman-LQR Stokastik Optimal Kontrol
+│   ├── multi_agent_ecosystem.py        # 6. Çok Ajanlı Özgür İrade & Sünnetullah
+│   ├── data_pipeline.py                # 5 açık API'den veri toplama hattı (stdlib)
+│   ├── dataset_analytics.py            # Taramalar, bibliyometri grafikleri & web paketi
+│   └── run_all.py                      # Birleşik CLI çalıştırıcısı
+├── tests/
+│   ├── test_simulations.py             # 6 simülasyon modülü birim testleri
+│   └── test_data_integrity.py          # Çevrimdışı SHA-256, şema ve ayrıştırıcı testleri
+└── web/
+    ├── index.html                      # Sunucusuz etkileşimli araştırma gezgini
+    └── data_bundle.js                  # Otomatik üretilen yerel veri paketi
 ```
 
-* **Kavram Sözlüğü:** [06-kavram-sozlugu.md](docs/06-kavram-sozlugu.md) — Kelam, tasavvuf, felsefe ve sistem mühendisliği terimleri.
-* **Sık Sorulan Sorular:** [07-sik-sorulan-sorular.md](docs/07-sik-sorulan-sorular.md) — Kudret, fatalizm, Voltaire eleştirisi ve metodoloji yanıtları.
+* **Tarihsel Kronoloji:** [08-tarihsel-tartisma-kronolojisi-ve-risaleler.md](docs/08-tarihsel-tartisma-kronolojisi-ve-risaleler.md)
+* **Veri ve Bibliyometri Raporu:** [09-veri-setleri-ve-bibliyometrik-analiz.md](docs/09-veri-setleri-ve-bibliyometrik-analiz.md)
+* **Stokastik Kontrol & Çok Ajanlı Sistemler:** [10-stokastik-kontrol-ve-cok-ajanli-sistemler.md](docs/10-stokastik-kontrol-ve-cok-ajanli-sistemler.md)
+* **Kavram Sözlüğü & SSS:** [06-kavram-sozlugu.md](docs/06-kavram-sozlugu.md) · [07-sik-sorulan-sorular.md](docs/07-sik-sorulan-sorular.md)
 * **Katkı Rehberi & Günlük:** [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
-## 8. Simülasyonların Çalıştırılması
+## 9. Simülasyonların Çalıştırılması
 
-Depodaki dört Python betiği; **lokal kayıp / küresel kazanç**, **kısmi gözlemlenebilirlik (POMDP)**, **çok amaçlı Pareto optimalitesi** ve **nedensellik ağı (DAG)** analojilerini sayısal ve görsel olarak modeller.
+Depodaki altı Python betiği; **lokal kayıp / küresel kazanç**, **kısmi gözlemlenebilirlik (POMDP)**, **çok amaçlı Pareto optimalitesi**, **nedensellik ağı (DAG)**, **stokastik optimal kontrol (Kalman-LQR)** ve **çok ajanlı ekosistemde özgür irade / Sünnetullah** analojilerini sayısal ve görsel olarak modeller.
 
 ```bash
-# Bağımlılıkları kurun
+# Bağımlılıkları kurun (yalnızca numpy ve matplotlib)
 pip install -r requirements.txt
 
-# Tüm simülasyonları tek komutla çalıştırın ve grafikleri assets/charts/ altına kaydedin
+# Tüm 6 simülasyonu çalıştırın ve grafikleri assets/charts/ altına kaydedin
 python src/run_all.py
+
+# Simülasyonları + 8.289 satırlık CSV taramalarını + bibliyometrik grafikleri + web paketini yenileyin
+python src/run_all.py --export-data --analytics
+
+# 5 açık API'den tüm verileri yeniden çekin (yalnızca Python standart kütüphanesi)
+python src/data_pipeline.py --all
 
 # Tekil çalıştırma örnekleri:
 python src/local_vs_global_optimum.py --save assets/charts/local_vs_global.png
 python src/pomdp_partial_observability.py --trials 1000 --save assets/charts/pomdp_belief.png
 python src/pareto_multi_objective.py --samples 3500 --save assets/charts/pareto_frontier.png
 python src/causal_dag_intervention.py --trials 2000 --save assets/charts/causal_dag.png
+python src/stochastic_control_tevekkul.py --trials 800 --save assets/charts/stochastic_control.png
+python src/multi_agent_ecosystem.py --trials 25 --save assets/charts/multi_agent_emergence.png
 
-# Birim testlerini çalıştırın:
+# Tüm birim ve çevrimdışı veri bütünlüğü testlerini çalıştırın:
 python -m unittest discover -s tests -v
 ```
 
@@ -256,9 +308,13 @@ python -m unittest discover -s tests -v
 | :---: | :---: |
 | ![Pareto Optimalitesi](assets/charts/pareto_frontier.png) | ![DAG Nedensellik Ağı](assets/charts/causal_dag.png) |
 
+| Stokastik Optimal Kontrol (Kalman-LQR) | Çok Ajanlı Ekosistem (İrade & Sünnetullah) |
+| :---: | :---: |
+| ![Stokastik Kontrol](assets/charts/stochastic_control.png) | ![Çok Ajanlı Ekosistem](assets/charts/multi_agent_emergence.png) |
+
 ---
 
-## 9. Genişletilmiş Kaynakça ve Okuma Haritası
+## 10. Genişletilmiş Kaynakça ve Okuma Haritası
 
 * **İmam Gazâlî**, *İhyâ-u Ulûmi'd-Dîn*, Cilt 4, "Kitâbü't-Tevhîd ve't-Tevekkül" Bahsi.
 * **İmam Gazâlî**, *el-İmlâ fî İşkâlâti'l-İhyâ* (*İhyâ* Zeyli).

@@ -1,11 +1,14 @@
 """
 Tüm Simülasyonları Tek Komutla Çalıştırıcı
 ==========================================
-Depodaki dört sistem mühendisliği simülasyonunu sırayla çalıştırır ve
+Depodaki altı sistem mühendisliği simülasyonunu sırayla çalıştırır ve
 tüm grafikleri belirtilen çıktı klasörüne (varsayılan: assets/charts/) kaydeder.
+İsteğe bağlı olarak büyük ölçekli simülasyon veri setlerini (`--export-data`)
+ve bibliyometrik/bilgi-grafı analiz grafiklerini (`--analytics`) de üretir.
 
 Kullanım:
     python src/run_all.py
+    python src/run_all.py --export-data --analytics
     python src/run_all.py --out assets/charts --seed 42
     python src/run_all.py --no-plot
 """
@@ -16,6 +19,12 @@ import argparse
 import sys
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 # Hem `python src/run_all.py` hem de `python -m src.run_all` kullanımını destekle
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -24,8 +33,10 @@ if str(REPO_ROOT) not in sys.path:
 from src import (  # noqa: E402
     causal_dag_intervention,
     local_vs_global_optimum,
+    multi_agent_ecosystem,
     pareto_multi_objective,
     pomdp_partial_observability,
+    stochastic_control_tevekkul,
 )
 
 
@@ -39,6 +50,16 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--seed", type=int, default=42, help="Rastgelelik tohumu (varsayılan: 42)")
     parser.add_argument("--no-plot", action="store_true", help="Grafik üretmeden yalnızca özet yazdır")
+    parser.add_argument(
+        "--export-data",
+        action="store_true",
+        help="Büyük ölçekli simülasyon CSV veri setlerini data/simulations/ altına kaydet",
+    )
+    parser.add_argument(
+        "--analytics",
+        action="store_true",
+        help="Bibliyometrik grafikleri, web/data_bundle.js ve data/manifest.json dosyalarını güncelle",
+    )
     return parser.parse_args()
 
 
@@ -80,6 +101,29 @@ def main() -> None:
     causal_dag_intervention.print_summary(dag)
     if not args.no_plot:
         causal_dag_intervention.plot_results(dag, str(out_dir / "causal_dag.png"))
+    print()
+
+    # 5. Stokastik Optimal Kontrol (Kalman-LQR: u_t vs. w_t)
+    ctrl_summary = stochastic_control_tevekkul.simulate_control_policies(trials=800, seed=args.seed)
+    stochastic_control_tevekkul.print_summary(ctrl_summary)
+    if not args.no_plot:
+        stochastic_control_tevekkul.plot_results(ctrl_summary, str(out_dir / "stochastic_control.png"))
+    print()
+
+    # 6. Çok Ajanlı Ekosistem (Özgür İrade, Sünnetullah ve Ahlaki Tekâmül)
+    mas_results = multi_agent_ecosystem.run_ecosystem_comparison(trials=25, seed=args.seed)
+    multi_agent_ecosystem.print_summary(mas_results)
+    if not args.no_plot:
+        multi_agent_ecosystem.plot_results(mas_results, str(out_dir / "multi_agent_emergence.png"))
+
+    if args.export_data or args.analytics:
+        from src import dataset_analytics
+
+        print()
+        if args.export_data:
+            dataset_analytics.export_simulation_datasets(REPO_ROOT / "data", seed=args.seed)
+        if args.analytics:
+            dataset_analytics.generate_all_analytics(REPO_ROOT / "data", out_dir, REPO_ROOT / "web")
 
 
 if __name__ == "__main__":

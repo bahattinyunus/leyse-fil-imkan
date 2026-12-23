@@ -1,7 +1,8 @@
-"""Leyse fi'l-İmkân simülasyon modülleri için birim testleri."""
+"""Leyse fi'l-İmkân simülasyon modülleri için birim testleri (6 modül)."""
 
 from __future__ import annotations
 
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -15,8 +16,10 @@ if str(REPO_ROOT) not in sys.path:
 from src import (  # noqa: E402
     causal_dag_intervention as dag,
     local_vs_global_optimum as opt,
+    multi_agent_ecosystem as mas,
     pareto_multi_objective as pareto,
     pomdp_partial_observability as pomdp,
+    stochastic_control_tevekkul as ctrl,
 )
 
 
@@ -87,6 +90,41 @@ class TestCausalDagIntervention(unittest.TestCase):
         self.assertLess(summary.local_diff_mean, 0.0)
         self.assertGreater(summary.global_diff_mean, 0.0)
         self.assertGreater(summary.net_beneficial_rate, 60.0)
+
+
+class TestStochasticControlTevekkul(unittest.TestCase):
+    def test_gains_are_finite_and_positive(self) -> None:
+        cfg = ctrl.ControlConfig()
+        k = ctrl.compute_lqr_gain(cfg.a, cfg.b, cfg.q_state, cfg.r_control)
+        l = ctrl.compute_kalman_gain(cfg.a, cfg.sigma_w, cfg.sigma_v)
+        self.assertTrue(math.isfinite(k) and k > 0.0)
+        self.assertTrue(math.isfinite(l) and 0.0 < l < 1.0)
+
+    def test_kalman_lqr_beats_passive_and_overcontrol(self) -> None:
+        summary = ctrl.simulate_control_policies(trials=400, seed=42)
+        passive_c = summary.stats["passive"].mean_total_cost
+        over_c = summary.stats["overcontrol"].mean_total_cost
+        lqr_c = summary.stats["tevekkul_lqr"].mean_total_cost
+        oracle_c = summary.stats["oracle"].mean_total_cost
+        self.assertLess(lqr_c, passive_c * 0.25)
+        self.assertLess(lqr_c, over_c * 0.65)
+        self.assertGreaterEqual(lqr_c, oracle_c * 0.95)
+
+
+class TestMultiAgentEcosystem(unittest.TestCase):
+    def test_balanced_regime_achieves_highest_hikmet_score(self) -> None:
+        results = mas.run_ecosystem_comparison(trials=15, seed=42)
+        bal = results["balanced_hikmet"]
+        zfw = results["zero_free_will"]
+        chs = results["chaotic_laws"]
+        hyp = results["hyper_intervention"]
+
+        self.assertGreater(bal.moral_virtue_index, zfw.moral_virtue_index + 0.3)
+        self.assertGreater(bal.social_welfare, chs.social_welfare + 0.3)
+        self.assertGreater(bal.system_resilience, hyp.system_resilience + 0.3)
+        self.assertGreater(bal.hikmet_emergence_score, zfw.hikmet_emergence_score)
+        self.assertGreater(bal.hikmet_emergence_score, chs.hikmet_emergence_score)
+        self.assertGreater(bal.hikmet_emergence_score, hyp.hikmet_emergence_score)
 
 
 if __name__ == "__main__":

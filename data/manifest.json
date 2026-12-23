@@ -1,0 +1,370 @@
+{
+  "project": "leyse-fil-imkan",
+  "version": "2.0.0",
+  "generated_at": "2026-12-23T10:12:55.003735+00:00",
+  "total_files": 20,
+  "total_bytes": 1362910,
+  "total_processed_rows": 601,
+  "summary_counts": {
+    "arxiv_papers": 139,
+    "classic_books": 64,
+    "quran_verses": 32,
+    "scholarly_works": 338,
+    "thinkers_corpus": 28,
+    "kalam_debate_timeline": 22,
+    "causal_dag_counterfactuals": 3000,
+    "multi_agent_grid_metrics": 40,
+    "pareto_worlds_dataset": 5000,
+    "pomdp_sensitivity_grid": 121,
+    "sa_parameter_sweep": 108,
+    "stochastic_control_metrics": 20
+  },
+  "files": [
+    {
+      "path": "data/raw/arxiv_papers.json",
+      "bytes": 160790,
+      "sha256": "6c7a090e1d1127bf85c312950a1e111d4c17fb4367c3b52e6c183393a06ed7a2",
+      "format": "json",
+      "record_count": 139,
+      "keys": [
+        "source",
+        "fetched_at",
+        "queries",
+        "count",
+        "records"
+      ]
+    },
+    {
+      "path": "data/raw/openlibrary_books.json",
+      "bytes": 26871,
+      "sha256": "89ca74dc9949dad16b2d6bc81575d7d87b313d9bd4be31870a2a68495a8f6493",
+      "format": "json",
+      "record_count": 64,
+      "keys": [
+        "source",
+        "fetched_at",
+        "count",
+        "records"
+      ]
+    },
+    {
+      "path": "data/raw/quran_verses.json",
+      "bytes": 38452,
+      "sha256": "dd62d416962006ce16ab8eca50de1344523e32e046f5260e5d961e1a193b00ce",
+      "format": "json",
+      "record_count": 32,
+      "keys": [
+        "source",
+        "fetched_at",
+        "count",
+        "records"
+      ]
+    },
+    {
+      "path": "data/raw/scholarly_crossref.json",
+      "bytes": 170268,
+      "sha256": "94d3f79e449ee3ea2655b4264865276b0f0415c089525f3eaef23aefbc4e884d",
+      "format": "json",
+      "record_count": 338,
+      "keys": [
+        "source",
+        "fetched_at",
+        "queries",
+        "count",
+        "records"
+      ]
+    },
+    {
+      "path": "data/raw/thinkers_wikidata.json",
+      "bytes": 43127,
+      "sha256": "d20bbda84b5cf00c8abe4455796e34dabb46261ef01cd44854de71468ae0e0a8",
+      "format": "json",
+      "record_count": 28,
+      "keys": [
+        "sources",
+        "fetched_at",
+        "count",
+        "records"
+      ]
+    },
+    {
+      "path": "data/processed/analytics_summary.json",
+      "bytes": 24570,
+      "sha256": "a6b99a096d4b0d1731a457e2b62096c0a718c3834aeedd6076a105c460b74e18",
+      "format": "json",
+      "record_count": 6,
+      "keys": [
+        "generated_at",
+        "counts",
+        "distributions",
+        "simulation_highlights",
+        "top_cited_crossref",
+        "recent_arxiv"
+      ]
+    },
+    {
+      "path": "data/processed/arxiv_papers.csv",
+      "bytes": 125143,
+      "sha256": "3613d409a7cec880ce420120fcb8bfad05ff133042d6353b339aaead5c5ef933",
+      "format": "csv",
+      "record_count": 139,
+      "columns": [
+        "arxiv_id",
+        "title",
+        "authors",
+        "published_date",
+        "year",
+        "primary_category",
+        "categories",
+        "topic",
+        "abs_url",
+        "pdf_url",
+        "summary"
+      ]
+    },
+    {
+      "path": "data/processed/classic_books.csv",
+      "bytes": 13088,
+      "sha256": "433788d35f59284f68949b26ef1be1b09893a442509af573a5cdd2422b749dd5",
+      "format": "csv",
+      "record_count": 64,
+      "columns": [
+        "ol_key",
+        "title",
+        "authors",
+        "first_publish_year",
+        "edition_count",
+        "languages",
+        "subjects",
+        "query_topic",
+        "url"
+      ]
+    },
+    {
+      "path": "data/processed/quran_verses.csv",
+      "bytes": 26210,
+      "sha256": "4238ca2e7c8863ddb31ea411a61e93385e4b3ab36c5c08e3727d039020f4bb36",
+      "format": "csv",
+      "record_count": 32,
+      "columns": [
+        "ref",
+        "surah_number",
+        "ayah_number",
+        "surah_name_en",
+        "surah_name_ar",
+        "revelation_type",
+        "juz",
+        "theme",
+        "systems_analogy",
+        "arabic",
+        "turkish_diyanet",
+        "english_sahih"
+      ]
+    },
+    {
+      "path": "data/processed/scholarly_works.csv",
+      "bytes": 92996,
+      "sha256": "d89fe1ffec937aa01e0f28c9c87eac49eb4df2f9f46a0dfd9da72013cf9b0efe",
+      "format": "csv",
+      "record_count": 338,
+      "columns": [
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "venue",
+        "publisher",
+        "type",
+        "citation_count",
+        "topic",
+        "domain",
+        "url"
+      ]
+    },
+    {
+      "path": "data/processed/thinkers_corpus.csv",
+      "bytes": 28701,
+      "sha256": "b58feeb7cfbab144d01e63ac094a9966c00212ddafdc162cc7f6743a52164aac",
+      "format": "csv",
+      "record_count": 28,
+      "columns": [
+        "slug",
+        "name",
+        "tradition",
+        "role_in_repo",
+        "wikidata_id",
+        "label_tr",
+        "label_en",
+        "label_ar",
+        "birth_year",
+        "death_year",
+        "sitelinks_count",
+        "description_tr",
+        "description_en",
+        "wikipedia_tr_url",
+        "wikipedia_en_url",
+        "summary_tr",
+        "summary_en"
+      ]
+    },
+    {
+      "path": "data/curated/concept_knowledge_graph.json",
+      "bytes": 12764,
+      "sha256": "c93c275118a28f3599b7d1dab19e8560ab1a145aa5c7d995a91de715155815cf",
+      "format": "json",
+      "record_count": 42,
+      "edge_count": 57,
+      "keys": [
+        "metadata",
+        "nodes",
+        "edges"
+      ]
+    },
+    {
+      "path": "data/curated/kalam_debate_timeline.csv",
+      "bytes": 6843,
+      "sha256": "6226cb0618f792b79b54fcd3ae2356ea3f0e24f7c0e61843b1d04f3468c458ad",
+      "format": "csv",
+      "record_count": 22,
+      "columns": [
+        "id",
+        "year",
+        "century",
+        "scholar",
+        "work",
+        "city_region",
+        "tradition",
+        "stance",
+        "core_thesis",
+        "key_concept"
+      ]
+    },
+    {
+      "path": "data/curated/kalam_debate_timeline.json",
+      "bytes": 11809,
+      "sha256": "188d652e1c5c28448d4d60b4d4f6b47e67c8b4dbfcf197f62e048fb8251ab790",
+      "format": "json",
+      "record_count": 22,
+      "keys": [
+        "metadata",
+        "milestones"
+      ]
+    },
+    {
+      "path": "data/simulations/causal_dag_counterfactuals.csv",
+      "bytes": 218163,
+      "sha256": "0077a7782705b616a9f9ba0d9be024119df1bfbe093abb2b646e04ed43c2391c",
+      "format": "csv",
+      "record_count": 3000,
+      "columns": [
+        "trial_id",
+        "latent_hazard",
+        "a_baseline",
+        "b_delay_cost",
+        "c_hazard_no_delay",
+        "c_hazard_with_delay",
+        "d_alt_opportunity",
+        "e_morale_dip",
+        "f_no_delay",
+        "f_with_delay",
+        "net_global_gain",
+        "delay_beneficial"
+      ]
+    },
+    {
+      "path": "data/simulations/multi_agent_grid_metrics.csv",
+      "bytes": 2932,
+      "sha256": "e5ad60add377991963d38b56914da4dd6b74dc7cacee5390b066ae4ad399c6cf",
+      "format": "csv",
+      "record_count": 40,
+      "columns": [
+        "sweep_type",
+        "regime_key",
+        "law_consistency",
+        "free_will",
+        "intervention",
+        "cooperation_rate",
+        "moral_virtue_index",
+        "social_welfare",
+        "system_resilience",
+        "hikmet_emergence_score"
+      ]
+    },
+    {
+      "path": "data/simulations/pareto_worlds_dataset.csv",
+      "bytes": 346231,
+      "sha256": "9784bf3666a3c473d11a93538b4bfdaa25a1981fba28ad13d82d2c926e265021",
+      "format": "csv",
+      "record_count": 5000,
+      "columns": [
+        "world_id",
+        "law_rigidity",
+        "agency_freedom",
+        "intervention",
+        "f1_causality",
+        "f2_free_will",
+        "f3_moral_growth",
+        "f4_cosmic_balance",
+        "comfort_myopic",
+        "hikmet_score",
+        "is_pareto"
+      ]
+    },
+    {
+      "path": "data/simulations/pomdp_sensitivity_grid.csv",
+      "bytes": 5092,
+      "sha256": "399ed6420b89284ba0fc096381505b16c6ab523897b675ea53517ade7a0ceabc",
+      "format": "csv",
+      "record_count": 121,
+      "columns": [
+        "prior_husnuzan",
+        "exit_threshold",
+        "bayes_avg_reward",
+        "myopic_avg_reward",
+        "oracle_avg_reward",
+        "gain_over_myopic",
+        "premature_exit_pct"
+      ]
+    },
+    {
+      "path": "data/simulations/sa_parameter_sweep.csv",
+      "bytes": 6686,
+      "sha256": "569cfd61b35a0c916c8b46c4fef1f208267e92212d2bc79fa0322058cc50ead6",
+      "format": "csv",
+      "record_count": 108,
+      "columns": [
+        "t_start",
+        "step_scale",
+        "seed",
+        "sa_best_cost",
+        "sa_final_x",
+        "sa_uphill_accepted",
+        "gd_best_cost",
+        "improvement_over_gd",
+        "reached_global",
+        "local_min_cost",
+        "global_min_cost"
+      ]
+    },
+    {
+      "path": "data/simulations/stochastic_control_metrics.csv",
+      "bytes": 2174,
+      "sha256": "39a781ee12582379ab44160fb9de2dfae8bd4cbc7ba7bc71d9bbeded25d5e68b",
+      "format": "csv",
+      "record_count": 20,
+      "columns": [
+        "sigma_w",
+        "sigma_v",
+        "policy_key",
+        "policy_name",
+        "lqr_gain",
+        "kalman_gain",
+        "mean_total_cost",
+        "std_total_cost",
+        "mean_state_cost",
+        "mean_control_cost",
+        "mean_abs_state_end"
+      ]
+    }
+  ]
+}

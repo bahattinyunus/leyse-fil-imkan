@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leyse fi'l-İmkân — Araştırma & Veri Gezgini v2.0</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-alt: #f0ebe0;
+      --ink: #162032;
+      --ink-muted: #4c5a70;
+      --gold: #b8860b;
+      --gold-soft: #fef5d9;
+      --navy: #1e3a8a;
+      --emerald: #047857;
+      --emerald-soft: #d1fae5;
+      --crimson: #b91c1c;
+      --border: #dfd6c3;
+      --shadow: 0 6px 24px rgba(22, 32, 50, 0.06);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #14433a 100%);
+      color: #f8fafc;
+      padding: 2.2rem 1.5rem 1.8rem;
+      border-bottom: 3px solid #d4af37;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
+    .arabic-hero {
+      font-family: "Traditional Arabic", "Amiri", "Segoe UI", serif;
+      font-size: 2.1rem;
+      color: #f3d26a;
+      margin: 0 0 0.35rem;
+      direction: rtl;
+    }
+    header h1 { margin: 0 0 0.4rem; font-size: 1.65rem; letter-spacing: -0.01em; }
+    header p { margin: 0; color: #cbd5e1; max-width: 820px; font-size: 0.96rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(212,175,55,0.45);
+      color: #fef3c7;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1.2rem auto 0;
+      padding: 0.45rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    nav.tabs button {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.6rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    nav.tabs button:hover { background: var(--surface-alt); color: var(--ink); }
+    nav.tabs button.active { background: var(--navy); color: #fff; }
+    main { padding: 1.4rem 0 3rem; }
+    section.panel { display: none; }
+    section.panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.15rem;
+      box-shadow: var(--shadow);
+    }
+    .kpi.emerald { border-top-color: var(--emerald); }
+    .kpi.navy { border-top-color: var(--navy); }
+    .kpi .val { font-size: 1.8rem; font-weight: 800; color: var(--ink); line-height: 1.1; }
+    .kpi .lbl { font-size: 0.82rem; color: var(--ink-muted); margin-top: 0.35rem; font-weight: 600; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.1rem;
+    }
+    .controls input, .controls select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    .controls input { flex: 1; min-width: 220px; }
+    .count-pill {
+      margin-left: auto;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .card .meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #855e00;
+    }
+    .tag.blue { background: #dbeafe; color: #1e3a8a; }
+    .tag.green { background: #d1fae5; color: #065f46; }
+    .tag.red { background: #fee2e2; color: #991b1b; }
+    .arabic-verse {
+      font-family: "Traditional Arabic", "Amiri", serif;
+      font-size: 1.35rem;
+      direction: rtl;
+      text-align: right;
+      line-height: 1.85;
+      color: #0f172a;
+      background: #faf8f2;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border-right: 3px solid var(--gold);
+    }
+    .analogy {
+      font-size: 0.82rem;
+      background: #eff6ff;
+      border-left: 3px solid var(--navy);
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      color: #1e293b;
+    }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 1.1rem;
+    }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+    .chart-card h3 { margin: 0 0 0.55rem; font-size: 0.96rem; color: var(--ink); }
+    .chart-card img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.3rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 0.65rem 0.8rem; border-bottom: 1px solid #ece6d8; text-align: left; vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 700; color: var(--ink); position: sticky; top: 0; }
+    tr:hover td { background: #fcfaf5; }
+    a { color: var(--navy); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      padding: 1.6rem 1rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .muted { color: var(--ink-muted); font-size: 0.85rem; }
+    @media (max-width: 640px) {
+      .chart-grid { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="arabic-hero">لَيْسَ فِي الْإِمْكَانِ أَبْدَعُ مِمَّا كَانَ</div>
+      <h1>Leyse fi'l-İmkân — Araştırma & Veri Gezgini (v2.0)</h1>
+      <p>İmam Gazâlî'nin "Mümkün Olan En Kusursuz Düzen" ilkesi üzerine çok kaynaklı Kur'an korpusu, Wikipedia/Wikidata düşünür ağı, Crossref &amp; arXiv bibliyometrisi ve 6 sistem mühendisliği simülasyonu.</p>
+      <div class="badge-row" id="header-badges"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="tabs" role="tablist">
+      <button class="active" data-tab="overview">Genel Bakış &amp; Grafikler</button>
+      <button data-tab="quran">Kur'an Ayetleri</button>
+      <button data-tab="thinkers">Düşünürler &amp; Kronoloji</button>
+      <button data-tab="literature">Akademik Literatür</button>
+      <button data-tab="simulations">Simülasyon Bulguları</button>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="panel active">
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>1. Lokal Minimum vs. Küresel Optimum (Simulated Annealing)</h3>
+          <img src="../assets/charts/local_vs_global.png" alt="Simulated Annealing" loading="lazy" />
+        </div>
+        <div class="chart-card">
+          <h3>2. POMDP ve Bayesyen İnanç Güncellemesi (Hüsnüzan)</h3>
+          <img src="../assets/charts/pomdp_belief.png" alt="POMDP Belief" loading="lazy" />
+        </div>
+        <div class="chart-card">
+          <h3>3. Çok Amaçlı Pareto Optimalitesi (4B Mümkün Dünyalar)</h3>
+          <img src="../assets/charts/pareto_frontier.png" alt="Pareto Frontier" loading="lazy" />
+        </div>
+        <div class="chart-card">
+          <h3>4. Nedensellik Ağı (DAG) ve Karşı-Olgusal Etki</h3>
+          <img src="../assets/charts/causal_dag.png" alt="Causal DAG" loading="lazy" />
+        </div>
+        <div class="chart-card">
+          <h3>5. Stokastik Optimal Kontrol (Kalman-LQR: u_t vs. w_t)</h3>
+          <img src="../assets/charts/stochastic_control.png" alt="Stochastic Control" loading="lazy" />
+        </div>
+        <div class="chart-card">
+          <h3>6. Çok Ajanlı Ekosistem (İrade, Sünnetullah &amp; Direnç)</h3>
+          <img src="../assets/charts/multi_agent_emergence.png" alt="Multi-Agent Ecosystem" loading="lazy" />
+        </div>
+        <div class="chart-card">
+          <h3>7. Bibliyometrik Yayın ve Atıf Eğilimleri (Crossref + arXiv)</h3>
+          <img src="../assets/charts/bibliometric_trends.png" alt="Bibliometric Trends" loading="lazy" />
+        </div>
+        <div class="chart-card">
+          <h3>8. 800 Yıllık Tarihsel Tartışma &amp; Yaşam Çizelgesi</h3>
+          <img src="../assets/charts/intellectual_timeline.png" alt="Intellectual Timeline" loading="lazy" />
+        </div>
+        <div class="chart-card">
+          <h3>9. POMDP Duyarlılık Isı Haritası (36.300 Bölüm)</h3>
+          <img src="../assets/charts/pomdp_sensitivity_heatmap.png" alt="POMDP Heatmap" loading="lazy" />
+        </div>
+        <div class="chart-card">
+          <h3>10. Kavramsal Bilgi Grafı (Kur'an → Sistem Bilimi)</h3>
+          <img src="../assets/charts/knowledge_graph_map.png" alt="Knowledge Graph" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QURAN -->
+    <section id="tab-quran" class="panel">
+      <div class="controls">
+        <input type="search" id="quran-search" placeholder="Ayet, sure, Türkçe/İngilizce meal veya analoji ara..." />
+        <select id="quran-theme">
+          <option value="">Tüm Temalar</option>
+        </select>
+        <span class="count-pill" id="quran-count">0 ayet</span>
+      </div>
+      <div class="card-grid" id="quran-grid"></div>
+    </section>
+
+    <!-- TAB 3: THINKERS & TIMELINE -->
+    <section id="tab-thinkers" class="panel">
+      <div class="controls">
+        <input type="search" id="thinker-search" placeholder="Düşünür, rol veya açıklama ara..." />
+        <select id="thinker-trad">
+          <option value="">Tüm Gelenekler</option>
+        </select>
+        <span class="count-pill" id="thinker-count">0 düşünür</span>
+      </div>
+      <div class="card-grid" id="thinker-grid"></div>
+      <h2 style="margin:2rem 0 0.8rem; font-size:1.25rem;">800+ Yıllık Leyse fi'l-İmkân Tartışma Kronolojisi</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Yıl</th>
+              <th>Âlim / Düşünür</th>
+              <th>Eser</th>
+              <th>Konum</th>
+              <th>Temel Tez</th>
+            </tr>
+          </thead>
+          <tbody id="timeline-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: LITERATURE -->
+    <section id="tab-literature" class="panel">
+      <div class="controls">
+        <input type="search" id="lit-search" placeholder="Başlık, yazar, DOI, dergi veya arXiv ID ara..." />
+        <select id="lit-source">
+          <option value="crossref">Crossref (Atıflı Akademik)</option>
+          <option value="arxiv">arXiv (Açık Erişim Ön Baskı)</option>
+          <option value="books">Open Library (Temel Kitaplar)</option>
+        </select>
+        <select id="lit-sort">
+          <option value="cites">Atıf / Baskı (Çoktan Aza)</option>
+          <option value="year_desc">Yıl (Yeniden Eskiye)</option>
+          <option value="title">Başlık (A-Z)</option>
+        </select>
+        <span class="count-pill" id="lit-count">0 eser</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr id="lit-head"></tr>
+          </thead>
+          <tbody id="lit-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: SIMULATIONS -->
+    <section id="tab-simulations" class="panel">
+      <div class="kpi-grid" id="sim-kpi-grid"></div>
+      <h2 style="font-size:1.18rem; margin:1.2rem 0 0.6rem;">Stokastik Optimal Kontrol Karşılaştırması (σ_v = 1.35)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Politika</th>
+              <th>Ort. Toplam Maliyet</th>
+              <th>Durum Maliyeti (Qx²)</th>
+              <th>Çaba Maliyeti (Ru²)</th>
+              <th>Bitiş Sapması |x_T|</th>
+            </tr>
+          </thead>
+          <tbody id="sim-ctrl-body"></tbody>
+        </table>
+      </div>
+
+      <h2 style="font-size:1.18rem; margin:1.4rem 0 0.6rem;">Çok Ajanlı Ekosistem: 4 Kozmik Rejim Karşılaştırması</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rejim</th>
+              <th>Yasa Tutarlılığı</th>
+              <th>Özgür İrade</th>
+              <th>Müdahale</th>
+              <th>İşbirliği</th>
+              <th>Ahlaki Erdem</th>
+              <th>Refah</th>
+              <th>Kriz Direnci</th>
+              <th>Hikmet Skoru</th>
+            </tr>
+          </thead>
+          <tbody id="sim-mas-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Leyse fi'l-İmkân Araştırma Deposu · CC BY-SA 4.0 · Veriler: AlQuran Cloud, Wikipedia/Wikidata, Crossref, arXiv, Open Library
+  </footer>
+
+  <script src="data_bundle.js"></script>
+  <script>
+    (function () {
+      const D = window.LEYSE_DATA;
+      if (!D) {
+        document.body.innerHTML = "<p style='padding:2rem'>data_bundle.js yüklenemedi. Önce <code>python src/dataset_analytics.py --all</code> çalıştırın.</p>";
+        return;
+      }
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const THEME_TR = {
+        itkan_kozmik_duzen: "İtkân & Kozmik Denge",
+        kader_ve_olcu: "Kader & Ölçü",
+        hayir_ser_epistemoloji: "Hayır-Şer Epistemolojisi",
+        tevekkul_ve_sebep: "Tevekkül & Sebepler",
+        imtihan_ve_tekamul: "İmtihan & Tekâmül",
+        hikmet_ve_rahmet: "Hikmet & Rahmet",
+        sunnetullah: "Sünnetullah",
+      };
+      const TRAD_TR = {
+        islam_kelami: "İslam Kelamı",
+        tasavvuf_irfan: "Tasavvuf ve İrfan",
+        bati_felsefesi: "Batı Felsefesi",
+        sistem_muhendisligi: "Sistem Mühendisliği & AI",
+      };
+      const STANCE_CLS = {
+        kurucu: "tag", savunu: "tag green", itiraz: "tag red", sentez: "tag blue",
+        tasavvuf: "tag", felsefi_paralel: "tag blue", elestiri: "tag red", modern_analiz: "tag green"
+      };
+
+      // Tabs
+      document.querySelectorAll("nav.tabs button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("nav.tabs button").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll("section.panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      const c = D.summary.counts;
+      document.getElementById("header-badges").innerHTML = [
+        `${c.quran_verses} Kur'an Ayeti`,
+        `${c.thinkers} Düşünür (Wikidata)`,
+        `${c.scholarly_crossref} Crossref Eseri`,
+        `${c.arxiv_papers} arXiv Makalesi`,
+        `${c.classic_books} Klasik Kitap`,
+        `${c.simulation_records.toLocaleString("tr-TR")} Simülasyon Kaydı`,
+      ].map((t) => `<span class="badge">${esc(t)}</span>`).join("");
+
+      const kpis = [
+        { val: c.quran_verses, lbl: "Doğrulanmış Kur'an Ayeti (AR/TR/EN)", cls: "" },
+        { val: c.thinkers, lbl: "İki Dilli Düşünür Profili", cls: "navy" },
+        { val: c.scholarly_crossref, lbl: "Crossref Akademik Yayın (DOI)", cls: "emerald" },
+        { val: c.arxiv_papers, lbl: "arXiv Açık Erişim Ön Baskı", cls: "navy" },
+        { val: c.classic_books, lbl: "Open Library Temel Kitap", cls: "" },
+        { val: c.total_citations.toLocaleString("tr-TR"), lbl: "Toplam Crossref Atıf Sayısı", cls: "emerald" },
+        { val: `${c.knowledge_graph_nodes} / ${c.knowledge_graph_edges}`, lbl: "Bilgi Grafı Düğüm / Kenar", cls: "navy" },
+        { val: c.simulation_records.toLocaleString("tr-TR"), lbl: "İhraç Edilen Simülasyon Satırı", cls: "" },
+      ];
+      document.getElementById("kpi-grid").innerHTML = kpis.map((k) => `
+        <div class="kpi ${k.cls}"><div class="val">${esc(k.val)}</div><div class="lbl">${esc(k.lbl)}</div></div>
+      `).join("");
+
+      // Quran tab
+      const qSel = document.getElementById("quran-theme");
+      Object.keys(THEME_TR).forEach((k) => {
+        const opt = document.createElement("option");
+        opt.value = k; opt.textContent = THEME_TR[k];
+        qSel.appendChild(opt);
+      });
+      const renderQuran = () => {
+        const q = document.getElementById("quran-search").value.trim().toLowerCase();
+        const th = qSel.value;
+        const rows = D.quran.filter((r) => {
+          if (th && r.theme !== th) return false;
+          if (!q) return true;
+          return `${r.ref} ${r.surah_name_en} ${r.turkish_diyanet} ${r.english_sahih} ${r.systems_analogy}`.toLowerCase().includes(q);
+        });
+        document.getElementById("quran-count").textContent = `${rows.length} ayet`;
+        document.getElementById("quran-grid").innerHTML = rows.map((r) => `
+          <div class="card">
+            <div class="meta">
+              <span class="tag blue">${esc(r.surah_name_en)} ${esc(r.ref)}</span>
+              <span class="tag">${esc(THEME_TR[r.theme] || r.theme)}</span>
+            </div>
+            <div class="arabic-verse">${esc(r.arabic)}</div>
+            <div><strong>TR (Diyanet):</strong> ${esc(r.turkish_diyanet)}</div>
+            <div class="muted"><strong>EN (Sahih Int.):</strong> ${esc(r.english_sahih)}</div>
+            <div class="analogy"><strong>Sistem Analojisi:</strong> ${esc(r.systems_analogy)}</div>
+          </div>
+        `).join("");
+      };
+      document.getElementById("quran-search").addEventListener("input", renderQuran);
+      qSel.addEventListener("change", renderQuran);
+      renderQuran();
+
+      // Thinkers tab
+      const tSel = document.getElementById("thinker-trad");
+      Object.keys(TRAD_TR).forEach((k) => {
+        const opt = document.createElement("option");
+        opt.value = k; opt.textContent = TRAD_TR[k];
+        tSel.appendChild(opt);
+      });
+      const renderThinkers = () => {
+        const q = document.getElementById("thinker-search").value.trim().toLowerCase();
+        const tr = tSel.value;
+        const rows = D.thinkers.filter((r) => {
+          if (tr && r.tradition !== tr) return false;
+          if (!q) return true;
+          return `${r.name} ${r.role_in_repo} ${r.summary_tr} ${r.summary_en}`.toLowerCase().includes(q);
+        });
+        document.getElementById("thinker-count").textContent = `${rows.length} düşünür`;
+        document.getElementById("thinker-grid").innerHTML = rows.map((r) => {
+          const span = (r.birth_year || r.death_year) ? `${r.birth_year || "?"} – ${r.death_year || "günümüz"}` : "—";
+          return `
+            <div class="card">
+              <div class="meta">
+                <span class="tag blue">${esc(TRAD_TR[r.tradition] || r.tradition)}</span>
+                <span class="tag">${esc(span)}</span>
+                ${r.wikidata_id ? `<span class="tag green">${esc(r.wikidata_id)}</span>` : ""}
+              </div>
+              <h3 style="margin:0.2rem 0 0; font-size:1.05rem;">${esc(r.name)}</h3>
+              <div class="muted"><strong>Rol:</strong> ${esc(r.role_in_repo)}</div>
+              <p style="margin:0.25rem 0; font-size:0.86rem;">${esc(r.summary_tr || r.summary_en || r.description_en)}</p>
+              <div class="meta" style="margin-top:auto;">
+                ${r.wikipedia_tr_url ? `<a href="${esc(r.wikipedia_tr_url)}" target="_blank" rel="noopener">Wikipedia TR ↗</a>` : ""}
+                ${r.wikipedia_en_url ? `<a href="${esc(r.wikipedia_en_url)}" target="_blank" rel="noopener">Wikipedia EN ↗</a>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+      };
+      document.getElementById("thinker-search").addEventListener("input", renderThinkers);
+      tSel.addEventListener("change", renderThinkers);
+      renderThinkers();
+
+      document.getElementById("timeline-body").innerHTML = D.timeline.map((m) => `
+        <tr>
+          <td><strong>${esc(m.year)}</strong><br><span class="muted">${esc(m.century)}</span></td>
+          <td><strong>${esc(m.scholar)}</strong><br><span class="muted">${esc(m.city_region)}</span></td>
+          <td><em>${esc(m.work)}</em></td>
+          <td><span class="${STANCE_CLS[m.stance] || "tag"}">${esc(m.stance)}</span></td>
+          <td>${esc(m.core_thesis)}</td>
+        </tr>
+      `).join("");
+
+      // Literature tab
+      const renderLit = () => {
+        const src = document.getElementById("lit-source").value;
+        const sort = document.getElementById("lit-sort").value;
+        const q = document.getElementById("lit-search").value.trim().toLowerCase();
+        const head = document.getElementById("lit-head");
+        const body = document.getElementById("lit-body");
+
+        if (src === "crossref") {
+          head.innerHTML = "<th>Yıl</th><th>Başlık &amp; DOI</th><th>Yazarlar</th><th>Alan</th><th>Atıf</th>";
+          let rows = D.scholarly.filter((r) => !q || `${r.title} ${r.authors} ${r.doi} ${r.venue} ${r.topic}`.toLowerCase().includes(q));
+          rows.sort((a, b) => {
+            if (sort === "cites") return (Number(b.citation_count) || 0) - (Number(a.citation_count) || 0);
+            if (sort === "year_desc") return (Number(b.year) || 0) - (Number(a.year) || 0);
+            return a.title.localeCompare(b.title);
+          });
+          document.getElementById("lit-count").textContent = `${rows.length} Crossref eseri`;
+          body.innerHTML = rows.slice(0, 150).map((r) => `
+            <tr>
+              <td>${esc(r.year || "—")}</td>
+              <td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><br><span class="muted">${esc(r.venue)} · DOI: ${esc(r.doi)}</span></td>
+              <td class="muted">${esc((r.authors || "").split(";").slice(0, 3).join(", "))}</td>
+              <td><span class="tag ${r.domain === "systems_ai" ? "blue" : ""}">${esc(r.topic)}</span></td>
+              <td><strong>${esc(r.citation_count)}</strong></td>
+            </tr>
+          `).join("");
+        } else if (src === "arxiv") {
+          head.innerHTML = "<th>Tarih</th><th>Başlık &amp; arXiv ID</th><th>Yazarlar</th><th>Konu</th><th>Kategori</th>";
+          let rows = D.arxiv.filter((r) => !q || `${r.title} ${r.authors} ${r.arxiv_id} ${r.topic} ${r.summary}`.toLowerCase().includes(q));
+          rows.sort((a, b) => {
+            if (sort === "title") return a.title.localeCompare(b.title);
+            return String(b.published_date).localeCompare(String(a.published_date));
+          });
+          document.getElementById("lit-count").textContent = `${rows.length} arXiv makalesi`;
+          body.innerHTML = rows.slice(0, 150).map((r) => `
+            <tr>
+              <td>${esc(r.published_date)}</td>
+              <td><a href="${esc(r.abs_url)}" target="_blank" rel="noopener">${esc(r.title)}</a><br><span class="muted">arXiv:${esc(r.arxiv_id)} · <a href="${esc(r.pdf_url)}" target="_blank" rel="noopener">PDF</a></span></td>
+              <td class="muted">${esc((r.authors || "").split(";").slice(0, 3).join(", "))}</td>
+              <td><span class="tag blue">${esc(r.topic)}</span></td>
+              <td class="muted">${esc(r.primary_category)}</td>
+            </tr>
+          `).join("");
+        } else {
+          head.innerHTML = "<th>İlk Baskı</th><th>Eser</th><th>Yazarlar</th><th>Konu</th><th>Baskı Sayısı</th>";
+          let rows = D.books.filter((r) => !q || `${r.title} ${r.authors} ${r.query_topic} ${r.subjects}`.toLowerCase().includes(q));
+          rows.sort((a, b) => {
+            if (sort === "cites") return (Number(b.edition_count) || 0) - (Number(a.edition_count) || 0);
+            if (sort === "year_desc") return (Number(b.first_publish_year) || 0) - (Number(a.first_publish_year) || 0);
+            return a.title.localeCompare(b.title);
+          });
+          document.getElementById("lit-count").textContent = `${rows.length} kitap`;
+          body.innerHTML = rows.map((r) => `
+            <tr>
+              <td>${esc(r.first_publish_year || "—")}</td>
+              <td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></td>
+              <td class="muted">${esc(r.authors)}</td>
+              <td><span class="tag">${esc(r.query_topic)}</span></td>
+              <td><strong>${esc(r.edition_count)}</strong></td>
+            </tr>
+          `).join("");
+        }
+      };
+      document.getElementById("lit-search").addEventListener("input", renderLit);
+      document.getElementById("lit-source").addEventListener("change", renderLit);
+      document.getElementById("lit-sort").addEventListener("change", renderLit);
+      renderLit();
+
+      // Simulations tab
+      const sh = D.summary.simulation_highlights;
+      const simKpis = [
+        { val: `%${sh.sa_global_reach_pct}`, lbl: `SA Küresel Optimum Başarısı (${sh.sa_sweep_runs} koşu)`, cls: "emerald" },
+        { val: sh.pomdp_best_cell && sh.pomdp_best_cell.bayes_avg_reward ? `+${Number(sh.pomdp_best_cell.bayes_avg_reward).toFixed(1)}` : "—", lbl: `POMDP En İyi Ort. Ödül (${sh.pomdp_grid_cells} hücre)`, cls: "navy" },
+        { val: `${sh.pareto_optimal_worlds} / ${sh.pareto_total_worlds}`, lbl: "Pareto Optimal Dünya Sayısı", cls: "" },
+        { val: `%${sh.dag_beneficial_pct}`, lbl: `DAG Gecikme Net Fayda Oranı (${sh.dag_trials} deneme)`, cls: "emerald" },
+      ];
+      document.getElementById("sim-kpi-grid").innerHTML = simKpis.map((k) => `
+        <div class="kpi ${k.cls}"><div class="val">${esc(k.val)}</div><div class="lbl">${esc(k.lbl)}</div></div>
+      `).join("");
+
+      document.getElementById("sim-ctrl-body").innerHTML = (sh.stochastic_control_sigma135 || []).map((r) => `
+        <tr>
+          <td><strong>${esc(r.policy_name)}</strong></td>
+          <td>${esc(r.mean_total_cost)}</td>
+          <td>${esc(r.mean_state_cost)}</td>
+          <td>${esc(r.mean_control_cost)}</td>
+          <td>${esc(r.mean_abs_state_end)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("sim-mas-body").innerHTML = (sh.multi_agent_regimes || []).map((r) => `
+        <tr>
+          <td><strong>${esc(r.regime_key)}</strong></td>
+          <td>${esc(r.law_consistency)}</td>
+          <td>${esc(r.free_will)}</td>
+          <td>${esc(r.intervention)}</td>
+          <td>${esc(r.cooperation_rate)}</td>
+          <td>${esc(r.moral_virtue_index)}</td>
+          <td>${esc(r.social_welfare)}</td>
+          <td>${esc(r.system_resilience)}</td>
+          <td><strong>${esc(r.hikmet_emergence_score)}</strong></td>
+        </tr>
+      `).join("");
+    })();
+  </script>
+</body>
+</html>
